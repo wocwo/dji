@@ -7,9 +7,9 @@
 
 > 一句话：**RAG 不再是整个应用，而是 Agent 手里的一件工具。**
 
-![DJI 手册 Agent 演示](docs/assets/demo-dji.gif)
+![DJI 手册 Agent 演示](docs/assets/demo-dji-real.gif)
 
-**▶ [观看 12 秒真实界面演示](docs/assets/demo-dji.mp4)** · [架构图](docs/assets/architecture.png) · [当前 UI 截图](docs/assets/ui-remote-current.png)
+**▶ [观看 12 秒真实界面演示](docs/assets/demo-dji-real.mp4)** · [架构图](docs/assets/architecture.png) · [当前 UI 截图](docs/assets/ui-remote-current.png)
 
 > 真实界面录屏，无旁白；问题、回答与引用均为实际运行结果，没有后期合成数据。
 
