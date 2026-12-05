@@ -7,7 +7,13 @@
 
 > 一句话：**RAG 不再是整个应用，而是 Agent 手里的一件工具。**
 
-![当前 DJI 手册 Agent Web 界面（/remote）](docs/assets/ui-remote-current.png)
+![DJI 手册 Agent 演示](docs/assets/demo-dji.gif)
+
+**▶ [观看 35 秒完整视频](docs/assets/demo-dji.mp4)** · [架构图](docs/assets/architecture.png) · [当前 UI 截图](docs/assets/ui-remote-current.png)
+
+- **26,596 页 / 1,067 份官方文档**，页面级 BM25 + 规则重排 + ONNX bge-reranker。
+- 回答强制带 `[S1]` 文档 / 版本 / 页码；没有手册证据时明确输出“通用建议（非手册）”。
+- 60 条开发盲测：引用命中 60/60、Evidence Recall@4 96.7%、平均 7.7s；24 条独立 holdout 为 23/24。
 
 ## 可复现 Demo（推荐）
 
@@ -112,6 +118,8 @@ flowchart LR
 
 一次运行会产出结构化 `AgentResult`：答案、引用、每一步的工具调用/observation、用量、状态与 warnings。
 详见 **[docs/AGENT.md](docs/AGENT.md)**。
+
+![DJI 手册 Agent 架构](docs/assets/architecture.png)
 
 ## 接真实 LLM
 

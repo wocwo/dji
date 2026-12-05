@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 810px; overflow: hidden; }
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #1e1b18; background: #f3efe7; padding: 46px 56px; }
+  .kicker { color: #b45309; font-size: 14px; letter-spacing: .16em; font-weight: 700; }
+  h1 { font-size: 34px; margin: 8px 0 6px; line-height: 1.2; }
+  .sub { color: #6b6257; font-size: 16px; margin-bottom: 26px; }
+  .flow { display: flex; align-items: stretch; gap: 10px; }
+  .node { flex: 1; background: #fffdf9; border: 1px solid #ded5c6; border-radius: 12px; padding: 15px 13px; min-height: 100px; }
+  .node b { display: block; font-size: 16px; margin-bottom: 6px; }
+  .node span { color: #6b6257; font-size: 13px; line-height: 1.5; }
+  .node.accent { border-color: #b45309; box-shadow: 0 0 0 3px rgba(180,83,9,.08); }
+  .node.dark { background: #201d1a; color: #f7f2e8; border-color: #201d1a; }
+  .node.dark span { color: #cfc4b5; }
+  .arrow { align-self: center; color: #a89a88; font-size: 20px; font-weight: 700; }
+  .label { color: #8a7d6d; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin: 22px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tool { background: #fffdf9; border: 1px solid #ded5c6; border-radius: 10px; padding: 11px 13px; }
+  .tool b { font-size: 14px; } .tool span { display: block; color: #6b6257; font-size: 12px; margin-top: 4px; }
+  .bottom { display: flex; gap: 12px; margin-top: 22px; }
+  .metric { flex: 1; background: #fffdf9; border: 1px solid #ded5c6; border-radius: 10px; padding: 12px 15px; }
+  .metric b { display: block; font-size: 24px; color: #b45309; }
+  .metric span { color: #6b6257; font-size: 12px; }
+  .footer { display: flex; justify-content: space-between; margin-top: 22px; color: #6b6257; font-size: 13px; }
+  .pill { display: inline-block; background: #e9e1d4; border-radius: 999px; padding: 3px 10px; margin-right: 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="kicker">DJI MANUAL AGENT · RAG + REACT</div>
+  <h1>答案是一等公民，页码是它的证据</h1>
+  <div class="sub">页面级检索先给出可核验的证据；Agent 只决定查什么、够不够、下一步做什么。</div>
+
+  <div class="flow">
+    <div class="node dark"><b>Question</b><span>机型 / 操作 / 参数<br>可附报错截图</span></div>
+    <div class="arrow">→</div>
+    <div class="node accent"><b>Auto Router</b><span>fast / normal / auto<br>电池、固件、返航等高风险走 normal</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>ReAct Planner</b><span>检索 → 观察 → 继续/收尾<br>max_steps 有界</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Evidence Gate</b><span>没有手册证据就不编<br>输出“通用建议（非手册）”并追问</span></div>
+  </div>
+
+  <div class="label">工具层 —— 检索、取页、计算、笔记、计划、时间</div>
+  <div class="grid">
+    <div class="tool"><b>manual_search</b><span>页面级 BM25 + 规则重排</span></div>
+    <div class="tool"><b>manual_fetch</b><span>按 doc/page 取原文</span></div>
+    <div class="tool"><b>calculator</b><span>数值与单位换算</span></div>
+    <div class="tool"><b>save_note / recall_notes</b><span>跨轮记忆</span></div>
+  </div>
+
+  <div class="bottom">
+    <div class="metric"><b>26,596</b><span>页手册 · 1,067 份文档</span></div>
+    <div class="metric"><b>96.7%</b><span>Evidence Recall@4（60 条开发盲测）</span></div>
+    <div class="metric"><b>60/60</b><span>引用命中 · 平均 7.7s</span></div>
+    <div class="metric"><b>177</b><span>自动化测试</span></div>
+  </div>
+
+  <div class="footer">
+    <div><span class="pill">DeepSeek</span><span class="pill">ONNX bge-reranker</span><span class="pill">Qwen3-VL</span><span class="pill">RapidOCR</span></div>
+    <div>每个回答带 [S1] 文档 / 版本 / 页码</div>
+  </div>
+</body>
+</html>
