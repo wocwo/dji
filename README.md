@@ -9,7 +9,9 @@
 
 ![DJI 手册 Agent 演示](docs/assets/demo-dji.gif)
 
-**▶ [观看 35 秒完整视频](docs/assets/demo-dji.mp4)** · [架构图](docs/assets/architecture.png) · [当前 UI 截图](docs/assets/ui-remote-current.png)
+**▶ [观看 12 秒真实界面演示](docs/assets/demo-dji.mp4)** · [架构图](docs/assets/architecture.png) · [当前 UI 截图](docs/assets/ui-remote-current.png)
+
+> 真实界面录屏，无旁白；问题、回答与引用均为实际运行结果，没有后期合成数据。
 
 - **26,596 页 / 1,067 份官方文档**，页面级 BM25 + 规则重排 + ONNX bge-reranker。
 - 回答强制带 `[S1]` 文档 / 版本 / 页码；没有手册证据时明确输出“通用建议（非手册）”。
